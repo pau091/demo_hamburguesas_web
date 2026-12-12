@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Javi Burguer · Hamburguesas a la parrilla</title>
+  <meta name="description" content="Javi Burguer: hamburguesas a la parrilla, papas de la casa y malteadas. Mira el menú, pide por WhatsApp y encuéntranos.">
+  <meta name="theme-color" content="#1c0d06">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Rubik:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+
+  <!-- Filtro "goo": une las gotas de salsa para que se vean líquidas -->
+  <svg class="svg-defs" aria-hidden="true" focusable="false">
+    <filter id="goo">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="10" result="blur"/>
+      <feColorMatrix in="blur" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 24 -11" result="goo"/>
+      <feComposite in="SourceGraphic" in2="goo" operator="atop"/>
+    </filter>
+    <filter id="goo-lumps">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="4" result="blur"/>
+      <feColorMatrix in="blur" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 20 -9" result="goo"/>
+      <feComposite in="SourceGraphic" in2="goo" operator="atop"/>
+    </filter>
+  </svg>
+
+  <!-- Barra de demo: enlaza de vuelta a la página de ventas (configurar en js/main.js) -->
+  <div class="demo-bar">
+    <p><span class="demo-bar__long">Esta es una página de demostración. </span><span class="demo-bar__short">Página demo · </span><a href="#" data-sales-link><span class="demo-bar__long">¿Quieres una así para tu negocio? Cotiza aquí →</span><span class="demo-bar__short">¿Quieres una así? Cotiza →</span></a></p>
+  </div>
+
+  <header class="header" id="header">
+    <div class="container header__inner">
+      <a href="#inicio" class="logo" aria-label="Javi Burguer, ir al inicio">
+        <img src="assets/logo.png" alt="Javi Burguer" width="760" height="253">
+      </a>
+
+      <nav class="nav" aria-label="Secciones">
+        <a href="#inicio" data-tab="inicio">Inicio</a>
+        <a href="#menu" data-tab="menu">Menú</a>
+        <a href="#nosotros" data-tab="nosotros">Nosotros</a>
+        <a href="#ubicacion" data-tab="ubicacion">Ubicación</a>
+      </nav>
+
+      <a href="#" class="btn btn--fire header__cta" data-whatsapp>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.2-.3Z"/></svg>
+        <span>Pedir por WhatsApp</span>
+      </a>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ============ INICIO ============ -->
+    <section class="panel hero" id="inicio" data-layer="pan" tabindex="-1" aria-label="Inicio">
+      <div class="hero__bg-word" aria-hidden="true">BURGUER</div>
+      <div class="container hero__grid">
+
+        <div class="hero__text">
+          <p class="eyebrow reveal">A la parrilla desde 2016</p>
+          <h1 class="fire-title reveal" aria-label="Javi Burguer">
+            <span class="fire-line" data-text="JAVI" aria-hidden="true"><span class="fire-title__white">JAVI</span></span>
+            <span class="fire-line" data-text="BURGUER" aria-hidden="true"><span class="fire-title__fire">BURGUER</span></span>
+          </h1>
+          <p class="hero__lead reveal">Hamburguesas jugosas, pan artesanal y salsas de la casa. Hechas al momento y con todo el sabor del carbón.</p>
+          <div class="hero__ctas reveal">
+            <a href="#menu" class="btn btn--fire">Ver el menú</a>
+            <a href="#" class="btn btn--ghost" data-whatsapp>Pedir a domicilio</a>
+          </div>
+          <ul class="hero__badges reveal">
+            <li><span class="status-dot" data-open-dot></span><span data-open-text>Consultando horario…</span></li>
+            <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7v5l3 2M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/></svg>Domicilios en 35 min</li>
+            <li><svg class="ico ico--fill" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg>4.9 en reseñas</li>
+          </ul>
+        </div>
+
+        <div class="hero__mascot">
+          <div class="bubble" aria-hidden="true">¡Hola! Soy <b>Javi</b></div>
+          <svg class="mascot" viewBox="-20 0 460 470" role="img" aria-labelledby="mascotTitle">
+            <title id="mascotTitle">Javi, la hamburguesa mascota, saludando</title>
+            <defs>
+              <filter id="sticker" x="-15%" y="-15%" width="130%" height="130%">
+                <feMorphology in="SourceAlpha" operator="dilate" radius="7" result="grow"/>
+                <feFlood flood-color="#fff4e0"/>
+                <feComposite in2="grow" operator="in" result="outline"/>
+                <feMerge><feMergeNode in="outline"/><feMergeNode in="SourceGraphic"/></feMerge>
+              </filter>
+              <linearGradient id="bunTop" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#f0a04c"/>
+                <stop offset="1" stop-color="#c4621f"/>
+              </linearGradient>
+              <linearGradient id="bunBottom" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#e08a3a"/>
+                <stop offset="1" stop-color="#b0521a"/>
+              </linearGradient>
+              <linearGradient id="patty" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#9a3a17"/>
+                <stop offset="1" stop-color="#5e200b"/>
+              </linearGradient>
+              <clipPath id="mouthClip">
+                <path d="M158,198 C175,252 245,252 262,198 C230,210 190,210 158,198 Z"/>
+              </clipPath>
+            </defs>
+
+            <ellipse class="mascot__shadow" cx="210" cy="452" rx="125" ry="13" fill="#000" opacity=".35"/>
+
+            <g class="mascot__body" filter="url(#sticker)" stroke="#2a1206" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+              <!-- Piernas y zapatos -->
+              <rect x="168" y="360" width="26" height="62" rx="10" fill="#5a2a12"/>
+              <rect x="226" y="360" width="26" height="62" rx="10" fill="#5a2a12"/>
+              <ellipse cx="166" cy="428" rx="34" ry="17" fill="#4a1f0c"/>
+              <ellipse cx="256" cy="428" rx="34" ry="17" fill="#4a1f0c"/>
+              <ellipse cx="156" cy="422" rx="10" ry="4" fill="#fff" opacity=".35" stroke="none"/>
+              <ellipse cx="246" cy="422" rx="10" ry="4" fill="#fff" opacity=".35" stroke="none"/>
+
+              <!-- Brazo derecho: pulgar arriba -->
+              <g class="mascot__thumb">
+                <path d="M334,262 C366,262 380,246 380,216" fill="none" stroke="#5a2a12" stroke-width="20"/>
+                <g transform="translate(380,192)">
+                  <rect x="-24" y="-60" width="18" height="48" rx="9" fill="#fff7ea"/>
+                  <rect x="-27" y="-20" width="54" height="44" rx="16" fill="#fff7ea"/>
+                  <path d="M-27,-5 h28 M-27,9 h28" fill="none" stroke-width="4"/>
+                  <rect x="-22" y="20" width="44" height="16" rx="8" fill="#fff7ea"/>
+                </g>
+              </g>
+
+              <!-- Pan de abajo -->
+              <path d="M75,320 L345,320 Q354,320 352,334 Q346,374 300,377 L120,377 Q74,374 68,334 Q66,320 75,320 Z" fill="url(#bunBottom)"/>
+
+              <!-- Carne -->
+              <rect x="60" y="278" width="300" height="46" rx="22" fill="url(#patty)"/>
+              <g fill="#3e1405" stroke="none" opacity=".7">
+                <ellipse cx="100" cy="298" rx="6" ry="3"/><ellipse cx="150" cy="306" rx="5" ry="2.5"/>
+                <ellipse cx="205" cy="296" rx="6" ry="3"/><ellipse cx="262" cy="307" rx="5" ry="2.5"/>
+                <ellipse cx="318" cy="297" rx="6" ry="3"/>
+              </g>
+              <path d="M80,290 Q210,282 340,290" fill="none" stroke="#c4542a" stroke-width="4" opacity=".6"/>
+
+              <!-- Queso derretido -->
+              <path d="M66,262 L354,262 L354,280 L324,282 q-7,24 -15,0 L252,283 q-8,30 -17,0 L172,283 q-7,20 -14,0 L104,282 q-7,24 -15,0 L66,280 Z" fill="#ffc531"/>
+              <path d="M82,268 L180,268" stroke="#fff3b0" stroke-width="4" fill="none" opacity=".8"/>
+
+              <!-- Lechuga -->
+              <path d="M56,246 Q210,230 364,246 L366,262 q-12.6,16 -25.5,0 q-12.6,16 -25.5,0 q-12.6,16 -25.5,0 q-12.6,16 -25.5,0 q-12.6,16 -25.5,0 q-12.6,16 -25.5,0 q-12.6,16 -25.5,0 q-12.6,16 -25.5,0 q-12.6,16 -25.5,0 q-12.6,16 -25.5,0 q-12.6,16 -25.5,0 q-12.6,16 -25.5,0 Z" fill="#6cc04a"/>
+
+              <!-- Pan de arriba -->
+              <path d="M70,246 C64,144 140,86 210,86 C280,86 356,144 350,246 Q210,268 70,246 Z" fill="url(#bunTop)"/>
+              <ellipse cx="132" cy="130" rx="32" ry="13" transform="rotate(-28 132 130)" fill="#fff" opacity=".28" stroke="none"/>
+              <g fill="#fbe6b8" stroke-width="3">
+                <ellipse cx="112" cy="180" rx="7" ry="4.5" transform="rotate(-20 112 180)"/>
+                <ellipse cx="128" cy="150" rx="7" ry="4.5" transform="rotate(-35 128 150)"/>
+                <ellipse cx="98" cy="214" rx="7" ry="4.5" transform="rotate(10 98 214)"/>
+                <ellipse cx="308" cy="180" rx="7" ry="4.5" transform="rotate(20 308 180)"/>
+                <ellipse cx="292" cy="148" rx="7" ry="4.5" transform="rotate(35 292 148)"/>
+                <ellipse cx="322" cy="214" rx="7" ry="4.5" transform="rotate(-10 322 214)"/>
+                <ellipse cx="270" cy="112" rx="7" ry="4.5" transform="rotate(25 270 112)"/>
+              </g>
+
+              <!-- Cara -->
+              <path d="M160,130 q18,-13 36,0 M224,130 q18,-13 36,0" fill="none" stroke-width="6"/>
+              <g class="mascot__eyes">
+                <ellipse cx="180" cy="166" rx="22" ry="28" fill="#fff"/>
+                <ellipse cx="240" cy="166" rx="22" ry="28" fill="#fff"/>
+                <ellipse cx="185" cy="172" rx="11" ry="15" fill="#2a1206" stroke="none"/>
+                <ellipse cx="245" cy="172" rx="11" ry="15" fill="#2a1206" stroke="none"/>
+                <circle cx="189" cy="165" r="4.5" fill="#fff" stroke="none"/>
+                <circle cx="249" cy="165" r="4.5" fill="#fff" stroke="none"/>
+              </g>
+              <ellipse cx="146" cy="208" rx="15" ry="9" fill="#ff7a4a" opacity=".55" stroke="none"/>
+              <ellipse cx="274" cy="208" rx="15" ry="9" fill="#ff7a4a" opacity=".55" stroke="none"/>
+              <path d="M158,198 C175,252 245,252 262,198 C230,210 190,210 158,198 Z" fill="#7a1a0f"/>
+              <g clip-path="url(#mouthClip)" stroke="none">
+                <path d="M150,196 C190,214 230,214 270,196 L270,214 C230,226 190,226 150,214 Z" fill="#fff"/>
+                <ellipse cx="212" cy="240" rx="26" ry="13" fill="#ef5b43"/>
+              </g>
+              <path d="M158,198 C175,252 245,252 262,198 C230,210 190,210 158,198 Z" fill="none"/>
+
+              <!-- Gorro de chef -->
+              <g transform="translate(214,56) rotate(-10)">
+                <circle cx="-30" cy="0" r="24" fill="#fff7ea"/>
+                <circle cx="0" cy="-14" r="28" fill="#fff7ea"/>
+                <circle cx="30" cy="0" r="24" fill="#fff7ea"/>
+                <g stroke="none" fill="#fff7ea">
+                  <circle cx="-30" cy="0" r="21"/><circle cx="0" cy="-14" r="25"/><circle cx="30" cy="0" r="21"/>
+                </g>
+                <rect x="-40" y="8" width="80" height="28" rx="7" fill="#fff7ea"/>
+                <text x="0" y="31" text-anchor="middle" font-family="Bowlby One, sans-serif" font-size="22" fill="#d9361a" stroke="none">J</text>
+              </g>
+
+              <!-- Brazo izquierdo: saludando -->
+              <g class="mascot__wave">
+                <path d="M86,262 C55,262 42,236 44,196" fill="none" stroke="#5a2a12" stroke-width="20"/>
+                <g transform="translate(44,168)">
+                  <rect x="-27" y="-54" width="15" height="38" rx="7.5" transform="rotate(-14 -19 -35)" fill="#fff7ea"/>
+                  <rect x="-11" y="-62" width="15" height="42" rx="7.5" transform="rotate(-4 -3 -40)" fill="#fff7ea"/>
+                  <rect x="5" y="-60" width="15" height="40" rx="7.5" transform="rotate(7 12 -40)" fill="#fff7ea"/>
+                  <rect x="17" y="-28" width="30" height="14" rx="7" transform="rotate(-28 20 -21)" fill="#fff7ea"/>
+                  <ellipse cx="0" cy="-8" rx="25" ry="24" fill="#fff7ea"/>
+                  <path d="M-9,-2 q9,7 18,0" fill="none" stroke-width="4"/>
+                  <rect x="-20" y="12" width="40" height="16" rx="8" fill="#fff7ea"/>
+                </g>
+              </g>
+            </g>
+          </svg>
+          <svg class="sparkle sparkle--1" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 0 C22 14 26 18 40 20 C26 22 22 26 20 40 C18 26 14 22 0 20 C14 18 18 14 20 0Z"/></svg>
+          <svg class="sparkle sparkle--2" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 0 C22 14 26 18 40 20 C26 22 22 26 20 40 C18 26 14 22 0 20 C14 18 18 14 20 0Z"/></svg>
+          <svg class="sparkle sparkle--3" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 0 C22 14 26 18 40 20 C26 22 22 26 20 40 C18 26 14 22 0 20 C14 18 18 14 20 0Z"/></svg>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ============ MENÚ ============ -->
+    <section class="panel menu" id="menu" data-layer="carne" tabindex="-1" aria-label="Menú">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="eyebrow">Nuestro menú</p>
+          <h2>Elige tu <span class="text-fire">antojo</span></h2>
+          <p>Filtra por categoría, agrega al pedido y envíalo por WhatsApp. Así de fácil.</p>
+        </header>
+
+        <div class="filters reveal" role="group" aria-label="Filtrar menú por categoría">
+          <button class="filter is-active" data-filter="todo" aria-pressed="true">Todo</button>
+          <button class="filter" data-filter="hamburguesas" aria-pressed="false">Hamburguesas</button>
+          <button class="filter" data-filter="combos" aria-pressed="false">Combos</button>
+          <button class="filter" data-filter="acompanantes" aria-pressed="false">Acompañantes</button>
+          <button class="filter" data-filter="bebidas" aria-pressed="false">Bebidas</button>
+          <button class="filter" data-filter="postres" aria-pressed="false">Postres</button>
+        </div>
+
+        <div class="menu-grid" id="menuGrid" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- ============ NOSOTROS ============ -->
+    <section class="panel about" id="nosotros" data-layer="ketchup" tabindex="-1" aria-label="Nosotros">
+      <div class="container">
+        <header class="section-head section-head--dark reveal">
+          <p class="eyebrow">Nosotros</p>
+          <h2>Hechas a la parrilla,<br>servidas con cariño</h2>
+          <p>Javi empezó con una parrilla en el garaje de su casa y una receta de salsa que nadie ha logrado copiar. Hoy seguimos igual: todo se hace al momento.</p>
+        </header>
+
+        <div class="bento">
+          <article class="bento__card bento__card--big reveal">
+            <h3>Carne 100% de res, al carbón</h3>
+            <p>Molemos la carne cada mañana y la asamos al carbón. Por eso sabe a hamburguesa de verdad.</p>
+          </article>
+          <article class="bento__card bento__card--photo reveal">
+            <img src="assets/img/nosotros-pan.jpg" alt="Panes de hamburguesa recién horneados" width="800" height="600" loading="lazy">
+            <div class="bento__text">
+              <h3>Pan artesanal</h3>
+              <p>Horneado todos los días, suave por dentro y dorado por fuera.</p>
+            </div>
+          </article>
+          <article class="bento__card bento__card--photo reveal">
+            <img src="assets/img/nosotros-salsas.jpg" alt="Papa a la francesa untada en salsa de la casa" width="800" height="600" loading="lazy">
+            <div class="bento__text">
+              <h3>Salsas de la casa</h3>
+              <p>Seis salsas propias. La de ajo ahumado es la favorita.</p>
+            </div>
+          </article>
+          <article class="bento__card bento__card--photo bento__card--qr reveal">
+            <img src="assets/img/nosotros-qr.jpg" alt="Mesero mostrando el menú digital a clientes en la mesa" width="800" height="600" loading="lazy">
+            <div class="bento__text">
+              <h3>Menú digital en tu mesa</h3>
+              <p>Escanea el código QR de tu mesa, mira el menú y pide sin esperar.</p>
+            </div>
+          </article>
+        </div>
+
+        <div class="stats">
+          <div class="stat reveal"><strong data-count="9">0</strong><span>años en la parrilla</span></div>
+          <div class="stat reveal"><strong data-count="120000" data-prefix="+">0</strong><span>hamburguesas servidas</span></div>
+          <div class="stat reveal"><strong data-count="4.9" data-decimals="1">0</strong><span>estrellas en reseñas</span></div>
+          <div class="stat reveal"><strong data-count="35" data-suffix=" min">0</strong><span>promedio de domicilio</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ UBICACIÓN Y HORARIOS ============ -->
+    <section class="panel location" id="ubicacion" data-layer="mayonesa" tabindex="-1" aria-label="Ubicación y horarios">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="eyebrow">Ubicación y horarios</p>
+          <h2>Ven a <span class="text-fire">visitarnos</span></h2>
+          <p>Estamos en la Zona T. Puedes comer aquí, pedir para llevar o a domicilio.</p>
+        </header>
+
+        <div class="location__grid">
+          <div class="map reveal">
+            <iframe
+              title="Mapa de ubicación de Javi Burguer"
+              src="https://maps.google.com/maps?q=Zona%20T%2C%20Bogot%C3%A1&z=15&output=embed"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"></iframe>
+          </div>
+
+          <div class="info">
+            <article class="info__card reveal">
+              <h3><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-7.6-7-12a7 7 0 0 1 14 0c0 4.4-7 12-7 12Z"/><circle cx="12" cy="9" r="2.5"/></svg>Dirección</h3>
+              <p>Calle 82 # 12-34, Zona T<br>Bogotá, Colombia</p>
+              <a class="link" href="https://maps.google.com/?q=Zona%20T%2C%20Bogot%C3%A1" target="_blank" rel="noopener">Cómo llegar →</a>
+            </article>
+
+            <article class="info__card reveal">
+              <div class="info__head">
+                <h3><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7v5l3 2M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/></svg>Horarios</h3>
+                <span class="pill" data-open-pill>—</span>
+              </div>
+              <ul class="hours" id="hours"></ul>
+            </article>
+
+            <article class="info__card reveal">
+              <h3><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/></svg>Contacto</h3>
+              <p>Pedidos y reservas por WhatsApp<br><strong>+57 300 000 0000</strong></p>
+              <a href="#" class="btn btn--fire btn--sm" data-whatsapp>Escribir por WhatsApp</a>
+              <div class="socials">
+                <a href="#" aria-label="Instagram">Instagram</a>
+                <a href="#" aria-label="Facebook">Facebook</a>
+                <a href="#" aria-label="TikTok">TikTok</a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <p>© <span id="year"></span> Javi Burguer · Negocio ficticio creado como demostración. Fotos: Unsplash.</p>
+      <a href="#" data-sales-link>¿Quieres una página así? →</a>
+    </div>
+  </footer>
+
+  <!-- Pestañas inferiores (celular) -->
+  <nav class="tabbar" aria-label="Secciones">
+    <a href="#inicio" data-tab="inicio">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>
+      <span>Inicio</span>
+    </a>
+    <a href="#menu" data-tab="menu">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11a8 6 0 0 1 16 0zM3 13h18v2H3zM4 17h16a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3z"/></svg>
+      <span>Menú</span>
+    </a>
+    <a href="#nosotros" data-tab="nosotros">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.4-9.2C1.2 8.4 3.4 5 6.8 5c2 0 3.4 1 5.2 3 1.8-2 3.2-3 5.2-3 3.4 0 5.6 3.4 4.2 6.8C19.5 16.4 12 21 12 21z"/></svg>
+      <span>Nosotros</span>
+    </a>
+    <a href="#ubicacion" data-tab="ubicacion">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>
+      <span>Ubicación</span>
+    </a>
+  </nav>
+
+  <!-- Carrito flotante -->
+  <button class="cart-fab" id="cartFab" aria-label="Ver tu pedido" aria-controls="cart" aria-expanded="false">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="10" cy="20" r="1.5" fill="currentColor"/><circle cx="17" cy="20" r="1.5" fill="currentColor"/></svg>
+    <span class="cart-fab__count" id="cartCount">0</span>
+  </button>
+
+  <div class="cart-backdrop" id="cartBackdrop" hidden></div>
+  <aside class="cart" id="cart" aria-label="Tu pedido" aria-hidden="true">
+    <div class="cart__head">
+      <h2>Tu pedido</h2>
+      <button class="cart__close" id="cartClose" aria-label="Cerrar pedido">✕</button>
+    </div>
+    <ul class="cart__items" id="cartItems"></ul>
+    <p class="cart__empty" id="cartEmpty">Aún no has agregado nada. ¡Javi te está esperando!</p>
+    <div class="cart__foot">
+      <div class="cart__mode" role="radiogroup" aria-label="Tipo de pedido">
+        <label><input type="radio" name="mode" value="Domicilio" checked> Domicilio</label>
+        <label><input type="radio" name="mode" value="Para recoger"> Para recoger</label>
+      </div>
+      <div class="cart__total"><span>Total</span><strong id="cartTotal">$0</strong></div>
+      <button class="btn btn--fire btn--block" id="cartSend" disabled>Enviar pedido por WhatsApp</button>
+    </div>
+  </aside>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
