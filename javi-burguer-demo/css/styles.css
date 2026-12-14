@@ -44,7 +44,14 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 
+/* La página siempre se ve con sus propios colores, aunque el celular o el
+   navegador estén en modo oscuro (Chrome, Edge, Safari, Samsung Internet). */
+:root { color-scheme: only light; }
 html { -webkit-text-size-adjust: 100%; }
+@media (prefers-color-scheme: dark) {
+  :root { color-scheme: only light; }
+  html, body { background: var(--bg); color: var(--text); }
+}
 
 body {
   margin: 0;
