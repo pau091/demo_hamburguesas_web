@@ -45,12 +45,15 @@
 *, *::before, *::after { box-sizing: border-box; }
 
 /* La página siempre se ve con sus propios colores, aunque el celular o el
-   navegador estén en modo oscuro (Chrome, Edge, Safari, Samsung Internet). */
-:root { color-scheme: only light; }
-html { -webkit-text-size-adjust: 100%; }
+   navegador estén en modo oscuro. Declarar "light dark" le dice a Chrome y a
+   Samsung Internet que la página ya tiene su diseño oscuro, así no la
+   oscurecen. Todos los colores están fijos, así que se ve igual en ambos modos. */
+:root { color-scheme: light dark; }
+html { -webkit-text-size-adjust: 100%; background: #1c0d06; }
 @media (prefers-color-scheme: dark) {
-  :root { color-scheme: only light; }
   html, body { background: var(--bg); color: var(--text); }
+  .about, .bento__card, .info__card { color: var(--ink); }
+  .cart__mode input { color-scheme: light; }
 }
 
 body {
